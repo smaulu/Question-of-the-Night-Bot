@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Question Bot — Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Question Bot — Admin</h1>
+      <div class="controls">
+        <button id="postNow">Post Now</button>
+        <span id="status"></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="add">
+        <h2>Add Question</h2>
+        <textarea id="qText" placeholder="Type the question here..."></textarea>
+        <button id="addBtn">Add Question</button>
+      </section>
+
+      <section class="list">
+        <h2>Questions</h2>
+        <table id="qTable">
+          <thead><tr><th>ID</th><th>Question</th><th>Used</th><th>Action</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <small>Made with ❤️ — ensure your bot token is set in .env</small>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
