@@ -6,6 +6,7 @@ const db = require('./db');
 
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const CHANNEL_ID = process.env.CHANNEL_ID;
+const GUILD_ID = process.env.GUILD_ID || null;
 const CRON_SCHEDULE = process.env.CRON_SCHEDULE || '0 21 * * *'; // default 21:00 UTC
 
 if (!BOT_TOKEN || !CHANNEL_ID) {
@@ -28,6 +29,11 @@ async function postQuestion() {
     const channel = await client.channels.fetch(CHANNEL_ID);
     if (!channel) {
       console.error('Channel not found:', CHANNEL_ID);
+      return;
+    }
+
+    if (GUILD_ID && channel.guildId && channel.guildId !== GUILD_ID) {
+      console.error(`Configured GUILD_ID (${GUILD_ID}) does not match channel's guild (${channel.guildId}). Aborting post.`);
       return;
     }
 
